@@ -1,0 +1,7 @@
+name = "SortLean"
+version = "0.1.0"
+defaultTargets = ["SortLean"]
+buildDir = "lake-artifacts"
+
+[[lean_lib]]
+name = "SortLean"

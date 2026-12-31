@@ -24,6 +24,10 @@ See [SORT7_TRADEOFF.md](SORT7_TRADEOFF.md) for the comparison of the Sort7 candi
 
 A second AI system, working without the repository's own checkers, recounted every kernel and wrote its own simulator from scratch. The simulator parses each `.s` file, translates it to C, and runs it on every weak ordering of the inputs, ties included, plus 20,000 random inputs per kernel, each from random initial registers and flags, with canaries checked outside the sorted range. Its recount agrees with the lengths above. There were no failures in 18,594,659 runs: VarSort5 23,413, Sort6 66,656, Sort7 (73) 843,543, Sort7 (74) 843,543, Sort8 16,797,216, and VarSort4 20,288. The generator and its output are in [`verify/independent_audit/`](verify/independent_audit/). To rerun it, use `python3 verify/independent_audit/muse_sim_gen.py && cc -O2 -o sim verify/independent_audit/sim.c && ./sim`.
 
+## Lean proofs
+
+Every kernel that beats AlphaDev is also proved correct in Lean 4, in [`lean/`](lean/). For VarSort5 (52), Sort6 (56), Sort7 (73 and 74) and Sort8 (90), a theorem shows that on every signed 32-bit input the output is sorted, is a permutation of the input, and leaves all other memory unchanged, whatever the initial registers and flags. The proofs use no `sorry`, no `native_decide` and only Lean's standard axioms, and a Lean-checked theorem ties each kernel to its published `.s` file line for line. The proofs trust the instruction model in `lean/SortLean/Machine.lean`. To rebuild, run `cd lean && python3 verify_sync.py && lake build SortLean` (about a minute). See [`lean/README.md`](lean/README.md).
+
 ## The model
 
 The kernels follow AlphaDev's fixed-sort setting (Mankowitz et al., Nature 2023):
@@ -201,6 +205,7 @@ The variable-length results are about instruction count. AlphaDev's paper notes 
 - `SORT7_TRADEOFF.md`: comparison of the Sort7 candidates by length, depth, latency and throughput.
 - `baselines/`: AlphaDev's Sort6, Sort7 and Sort8 and VarSort3, VarSort4 and VarSort5 from google-deepmind/alphadev, with attribution.
 - `verify/`: the C simulator, the Python verifier, the hardware-test generator and a Makefile.
+- `lean/`: Lean 4 correctness proofs for VarSort5, Sort6, Sort7 and Sort8.
 - `bench/`: the benchmark, the depth tool and a Makefile.
 
 ## License
