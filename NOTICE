@@ -3,7 +3,8 @@ NOTICE
 This release is licensed under the Apache License, Version 2.0 (see LICENSE).
 
 The files in baselines/ are the fixed-length sorting kernels Sort6AlphaDev,
-Sort7AlphaDev and Sort8AlphaDev, copied unchanged (apart from whitespace and the
+Sort7AlphaDev and Sort8AlphaDev, and the variable-length sorting kernels
+VarSort3AlphaDev, VarSort4AlphaDev and VarSort5AlphaDev, copied unchanged (apart from whitespace and the
 doubled percent signs of C inline assembly) from sort_functions_test.cc in
 google-deepmind/alphadev:
 

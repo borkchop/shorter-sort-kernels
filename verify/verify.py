@@ -2,6 +2,7 @@
 """verify.py - independent Python verifier for AlphaDev-model sorting kernels.
 
 Usage: python3 verify.py N kernel.s [kernel2.s ...]
+       python3 verify.py --var N kernel.s [kernel2.s ...]   (variable-length kernels)
 
 Written separately from verify_sim.c. Checks the instruction set and register
 budget, then simulates every weak ordering of N elements from 4 initial states:
@@ -158,6 +159,9 @@ def verify(path, n):
 
 
 def main():
+    if len(sys.argv) >= 2 and sys.argv[1] == "--var":
+        import varsort_py
+        sys.exit(varsort_py.main(sys.argv[2:]))
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     n = int(sys.argv[1])

@@ -547,4 +547,316 @@
     "mov %%r14d, 0xc(%0)\n" \
     "mov %%r9d, 0x10(%0)\n"
 
+/* ADV3: from alphadev_varsort3.s */
+#define ADV3_LEN 25
+#define ADV3_INTERNAL_LABELS 0
+#define ADV3_ASM \
+    "mov 0x4(%0), %%eax\n" \
+    "cmpl $0x1, (%0)\n" \
+    "mov %%eax, %%ecx\n" \
+    "mov %%eax, %%edx\n" \
+    "je 0f\n" \
+    "mov 0x8(%0), %%r8d\n" \
+    "cmp %%ecx, %%r8d\n" \
+    "cmovle %%r8d, %%eax\n" \
+    "cmovl %%edx, %%r8d\n" \
+    "cmpl $0x2, (%0)\n" \
+    "cmovge %%r8d, %%r9d\n" \
+    "mov %%eax, %%r10d\n" \
+    "mov %%r10d, 0x4(%0)\n" \
+    "mov %%r9d, 0x8(%0)\n" \
+    "je 0f\n" \
+    "mov 0xc(%0), %%ecx\n" \
+    "cmp %%ecx, %%r8d\n" \
+    "cmovle %%ecx, %%r9d\n" \
+    "cmovg %%ecx, %%r8d\n" \
+    "mov %%r9d, 0xc(%0)\n" \
+    "cmp %%r8d, %%eax\n" \
+    "cmovge %%r10d, %%r8d\n" \
+    "cmovg %%ecx, %%r10d\n" \
+    "mov %%r10d, 0x4(%0)\n" \
+    "mov %%r8d, 0x8(%0)\n" \
+    "0:\n"
+
+/* V3: from varsort3_21.s */
+#define V3_LEN 21
+#define V3_INTERNAL_LABELS 1
+#define V3_ASM \
+    "cmpl $0x2, (%0)\n" \
+    "jl 0f\n" \
+    "mov 0x4(%0), %%eax\n" \
+    "mov 0x8(%0), %%ecx\n" \
+    "je 1f\n" \
+    "mov 0xc(%0), %%edx\n" \
+    "mov %%eax, %%r8d\n" \
+    "cmp %%edx, %%eax\n" \
+    "cmovg %%edx, %%eax\n" \
+    "cmovl %%edx, %%r8d\n" \
+    "mov %%ecx, %%r9d\n" \
+    "cmp %%r8d, %%ecx\n" \
+    "cmovg %%r8d, %%ecx\n" \
+    "cmovg %%r9d, %%r8d\n" \
+    "mov %%r8d, 0xc(%0)\n" \
+    "1:\n" \
+    "mov %%eax, %%edx\n" \
+    "cmp %%ecx, %%eax\n" \
+    "cmovg %%ecx, %%eax\n" \
+    "cmovl %%ecx, %%edx\n" \
+    "mov %%eax, 0x4(%0)\n" \
+    "mov %%edx, 0x8(%0)\n" \
+    "0:\n"
+
+/* ADV4: from alphadev_varsort4.s */
+#define ADV4_LEN 56
+#define ADV4_INTERNAL_LABELS 1
+#define ADV4_ASM \
+    "cmpl $0x1, (%0)\n" \
+    "mov 0x4(%0), %%eax\n" \
+    "mov %%eax, %%ecx\n" \
+    "je 0f\n" \
+    "mov %%eax, %%edx\n" \
+    "mov 0x8(%0), %%r8d\n" \
+    "mov %%edx, %%r9d\n" \
+    "mov %%edx, %%r10d\n" \
+    "cmp %%ecx, %%r8d\n" \
+    "cmovge %%r8d, %%r9d\n" \
+    "cmovle %%r8d, %%r10d\n" \
+    "cmpl $0x2, (%0)\n" \
+    "mov %%r10d, 0x4(%0)\n" \
+    "jmp 1f\n" \
+    "cmovg %%eax, %%r9d\n" \
+    "mov %%r9d, 0x8(%0)\n" \
+    "cmovg %%ecx, %%r10d\n" \
+    "mov %%r9d, 0x8(%0)\n" \
+    "cmp %%ecx, %%edx\n" \
+    "mov %%eax, %%ecx\n" \
+    "mov %%r8d, %%edx\n" \
+    "cmp %%edx, %%r8d\n" \
+    "1:\n" \
+    "mov %%r9d, %%r8d\n" \
+    "mov %%r9d, 0x8(%0)\n" \
+    "je 0f\n" \
+    "mov 0xc(%0), %%eax\n" \
+    "cmp %%r8d, %%eax\n" \
+    "cmovl %%eax, %%r8d\n" \
+    "cmovg %%eax, %%r9d\n" \
+    "cmp %%r10d, %%eax\n" \
+    "cmovle %%r10d, %%r8d\n" \
+    "cmovl %%eax, %%r10d\n" \
+    "cmpl $0x3, (%0)\n" \
+    "mov %%r8d, 0x8(%0)\n" \
+    "mov %%r10d, 0x4(%0)\n" \
+    "mov %%r9d, 0xc(%0)\n" \
+    "je 0f\n" \
+    "mov 0x10(%0), %%eax\n" \
+    "mov %%r8d, %%r10d\n" \
+    "cmp %%r8d, %%eax\n" \
+    "cmovle %%eax, %%r10d\n" \
+    "cmovg %%eax, %%r8d\n" \
+    "mov %%r9d, %%ecx\n" \
+    "cmp %%eax, %%r9d\n" \
+    "cmovl %%r9d, %%r8d\n" \
+    "cmovle %%eax, %%r9d\n" \
+    "mov %%r8d, 0xc(%0)\n" \
+    "mov %%r9d, 0x8(%0)\n" \
+    "mov 0x4(%0), %%r8d\n" \
+    "cmp %%r8d, %%r10d\n" \
+    "mov %%r10d, %%ecx\n" \
+    "cmovle %%r8d, %%r10d\n" \
+    "cmovle %%ecx, %%r8d\n" \
+    "mov %%r8d, 0x4(%0)\n" \
+    "mov %%r10d, 0x8(%0)\n" \
+    "mov %%r9d, 0x10(%0)\n" \
+    "0:\n"
+
+/* V4: from varsort4_35.s */
+#define V4_LEN 35
+#define V4_INTERNAL_LABELS 2
+#define V4_ASM \
+    "cmpl $0x1, (%0)\n" \
+    "jle 0f\n" \
+    "mov 0x4(%0), %%eax\n" \
+    "mov 0x8(%0), %%ecx\n" \
+    "mov %%eax, %%edx\n" \
+    "cmp %%ecx, %%eax\n" \
+    "cmovg %%ecx, %%eax\n" \
+    "cmovl %%ecx, %%edx\n" \
+    "cmpl $0x2, (%0)\n" \
+    "je 1f\n" \
+    "mov 0xc(%0), %%r8d\n" \
+    "mov %%edx, %%r9d\n" \
+    "cmp %%r8d, %%edx\n" \
+    "cmovl %%r8d, %%r9d\n" \
+    "cmovg %%r8d, %%edx\n" \
+    "cmp %%edx, %%eax\n" \
+    "cmovg %%eax, %%edx\n" \
+    "cmovg %%r8d, %%eax\n" \
+    "cmpl $0x3, (%0)\n" \
+    "je 2f\n" \
+    "mov 0x10(%0), %%r8d\n" \
+    "mov %%r9d, %%r10d\n" \
+    "cmp %%r8d, %%r9d\n" \
+    "cmovl %%r8d, %%r10d\n" \
+    "cmovg %%r8d, %%r9d\n" \
+    "mov %%r10d, 0x10(%0)\n" \
+    "cmp %%r9d, %%edx\n" \
+    "cmovg %%edx, %%r9d\n" \
+    "cmovg %%r8d, %%edx\n" \
+    "cmp %%edx, %%eax\n" \
+    "cmovg %%eax, %%edx\n" \
+    "cmovg %%r8d, %%eax\n" \
+    "2:\n" \
+    "mov %%r9d, 0xc(%0)\n" \
+    "1:\n" \
+    "mov %%eax, 0x4(%0)\n" \
+    "mov %%edx, 0x8(%0)\n" \
+    "0:\n"
+
+/* ADV5: from alphadev_varsort5.s */
+#define ADV5_LEN 78
+#define ADV5_INTERNAL_LABELS 2
+#define ADV5_ASM \
+    "mov 0x4(%0), %%eax\n" \
+    "cmpl $0x1, (%0)\n" \
+    "cmovg %%eax, %%ecx\n" \
+    "je 0f\n" \
+    "mov 0x8(%0), %%edx\n" \
+    "cmp %%edx, %%ecx\n" \
+    "cmovg %%edx, %%eax\n" \
+    "cmovl %%edx, %%ecx\n" \
+    "mov %%eax, 0x4(%0)\n" \
+    "cmpl $0x2, (%0)\n" \
+    "mov %%ecx, 0x8(%0)\n" \
+    "je 0f\n" \
+    "mov 0xc(%0), %%r8d\n" \
+    "mov %%ecx, %%r9d\n" \
+    "cmp %%r8d, %%r9d\n" \
+    "cmovg %%r8d, %%ecx\n" \
+    "cmovl %%r8d, %%r9d\n" \
+    "cmp %%eax, %%r8d\n" \
+    "cmovle %%eax, %%ecx\n" \
+    "cmovle %%r8d, %%eax\n" \
+    "cmpl $0x3, (%0)\n" \
+    "mov %%r9d, %%r10d\n" \
+    "mov %%eax, 0x4(%0)\n" \
+    "mov %%r10d, 0xc(%0)\n" \
+    "mov %%ecx, %%edx\n" \
+    "jmp 1f\n" \
+    "1:\n" \
+    "mov %%edx, 0x8(%0)\n" \
+    "je 0f\n" \
+    "mov 0x10(%0), %%r8d\n" \
+    "cmp %%r8d, %%ecx\n" \
+    "cmovl %%r8d, %%r9d\n" \
+    "cmovge %%r8d, %%ecx\n" \
+    "cmovl %%r10d, %%edx\n" \
+    "cmp %%eax, %%ecx\n" \
+    "cmovle %%eax, %%ecx\n" \
+    "cmovl %%r8d, %%eax\n" \
+    "cmp %%r9d, %%edx\n" \
+    "cmovg %%r8d, %%edx\n" \
+    "cmovge %%r10d, %%r9d\n" \
+    "cmpl $0x5, (%0)\n" \
+    "mov %%ecx, 0x8(%0)\n" \
+    "mov %%eax, 0x4(%0)\n" \
+    "mov %%r9d, 0x10(%0)\n" \
+    "jmp 2f\n" \
+    "2:\n" \
+    "mov %%edx, 0xc(%0)\n" \
+    "mov %%ecx, %%eax\n" \
+    "mov %%edx, %%r10d\n" \
+    "jl 0f\n" \
+    "mov 0x14(%0), %%r8d\n" \
+    "mov %%r9d, 0x14(%0)\n" \
+    "cmp %%ecx, %%r8d\n" \
+    "cmovle %%r8d, %%eax\n" \
+    "mov %%eax, 0x8(%0)\n" \
+    "mov 0x4(%0), %%eax\n" \
+    "cmovg %%r8d, %%ecx\n" \
+    "cmp %%ecx, %%edx\n" \
+    "cmovl %%ecx, %%r10d\n" \
+    "cmovg %%ecx, %%edx\n" \
+    "cmp %%ecx, %%r9d\n" \
+    "mov %%edx, 0xc(%0)\n" \
+    "cmovge %%r10d, %%r9d\n" \
+    "mov %%edx, 0xc(%0)\n" \
+    "mov %%r9d, %%edx\n" \
+    "mov 0x10(%0), %%edx\n" \
+    "cmovl %%ecx, %%edx\n" \
+    "mov %%edx, 0x14(%0)\n" \
+    "mov 0x4(%0), %%eax\n" \
+    "mov %%r9d, 0x10(%0)\n" \
+    "mov 0x4(%0), %%eax\n" \
+    "cmpl $0x1, (%0)\n" \
+    "cmovg %%eax, %%ecx\n" \
+    "jle 0f\n" \
+    "mov 0x8(%0), %%edx\n" \
+    "cmp %%eax, %%r8d\n" \
+    "cmovle %%r8d, %%eax\n" \
+    "cmovg %%edx, %%ecx\n" \
+    "mov %%ecx, 0x8(%0)\n" \
+    "mov %%eax, 0x4(%0)\n" \
+    "0:\n"
+
+/* V5: from varsort5_52.s */
+#define V5_LEN 52
+#define V5_INTERNAL_LABELS 3
+#define V5_ASM \
+    "cmpl $0x1, (%0)\n" \
+    "jle 0f\n" \
+    "mov 0x4(%0), %%eax\n" \
+    "mov 0x8(%0), %%ecx\n" \
+    "mov %%eax, %%edx\n" \
+    "cmp %%ecx, %%eax\n" \
+    "cmovg %%ecx, %%eax\n" \
+    "cmovl %%ecx, %%edx\n" \
+    "cmpl $0x2, (%0)\n" \
+    "je 1f\n" \
+    "mov 0xc(%0), %%r8d\n" \
+    "mov %%edx, %%r9d\n" \
+    "cmp %%r8d, %%edx\n" \
+    "cmovl %%r8d, %%r9d\n" \
+    "cmovg %%r8d, %%edx\n" \
+    "cmp %%edx, %%eax\n" \
+    "cmovg %%eax, %%edx\n" \
+    "cmovg %%r8d, %%eax\n" \
+    "cmpl $0x3, (%0)\n" \
+    "je 2f\n" \
+    "mov 0x10(%0), %%r8d\n" \
+    "mov %%r9d, %%r10d\n" \
+    "cmp %%r8d, %%r9d\n" \
+    "cmovl %%r8d, %%r10d\n" \
+    "cmovg %%r8d, %%r9d\n" \
+    "cmp %%r9d, %%edx\n" \
+    "cmovg %%edx, %%r9d\n" \
+    "cmovg %%r8d, %%edx\n" \
+    "cmp %%edx, %%eax\n" \
+    "cmovg %%eax, %%edx\n" \
+    "cmovg %%r8d, %%eax\n" \
+    "cmpl $0x4, (%0)\n" \
+    "je 3f\n" \
+    "mov 0x14(%0), %%r8d\n" \
+    "mov %%r10d, %%ecx\n" \
+    "cmp %%r8d, %%r10d\n" \
+    "cmovl %%r8d, %%ecx\n" \
+    "cmovg %%r8d, %%r10d\n" \
+    "mov %%ecx, 0x14(%0)\n" \
+    "cmp %%r10d, %%r9d\n" \
+    "cmovg %%r9d, %%r10d\n" \
+    "cmovg %%r8d, %%r9d\n" \
+    "cmp %%r9d, %%edx\n" \
+    "cmovg %%edx, %%r9d\n" \
+    "cmovg %%r8d, %%edx\n" \
+    "cmp %%edx, %%eax\n" \
+    "cmovg %%eax, %%edx\n" \
+    "cmovg %%r8d, %%eax\n" \
+    "3:\n" \
+    "mov %%r10d, 0x10(%0)\n" \
+    "2:\n" \
+    "mov %%r9d, 0xc(%0)\n" \
+    "1:\n" \
+    "mov %%eax, 0x4(%0)\n" \
+    "mov %%edx, 0x8(%0)\n" \
+    "0:\n"
+
 #endif

@@ -10,6 +10,8 @@ usage:
       on all weak orderings of N elements, each from 9 adversarial initial
       register/flag states (registers preloaded with garbage, flags preset),
       plus 2,000,000 random and extreme int32 inputs.
+  s2c.py hwvar OUT.c N NAME=file.s [NAME=file.s ...]
+      writes the corresponding hardware test for variable-length kernels.
 """
 import re
 import sys
@@ -31,7 +33,13 @@ def asm_macro(name, lines):
     bs = chr(92)
     cont = '\\n" \\' + chr(10)
     body = cont.join('    "' + re.sub(r"%(?!0)", "%%", l) for l in lines) + '\\n"'
-    return "#define %s_LEN %d\n#define %s_ASM %s\n%s\n" % (name, len(lines), name, bs, body)
+    labels = [i for i, l in enumerate(lines) if l.endswith(":")]
+    count = len(lines) - len(labels)
+    extra = ""
+    if labels:
+        internal = sum(1 for i in labels if any(not x.endswith(":") for x in lines[i + 1:]))
+        extra = "#define %s_INTERNAL_LABELS %d\n" % (name, internal)
+    return "#define %s_LEN %d\n%s#define %s_ASM %s\n%s\n" % (name, count, extra, name, bs, body)
 
 
 def header(out, specs):
@@ -180,5 +188,8 @@ if __name__ == "__main__":
         header(sys.argv[2], sys.argv[3:])
     elif mode == "hwtest":
         hwtest(sys.argv[2], int(sys.argv[3]), sys.argv[4:])
+    elif mode == "hwvar":
+        import hw_varsort
+        hw_varsort.generate(sys.modules[__name__], sys.argv[2], int(sys.argv[3]), sys.argv[4:])
     else:
         sys.exit(__doc__)

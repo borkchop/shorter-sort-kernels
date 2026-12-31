@@ -1,0 +1,226 @@
+python3 ../verify/s2c.py header ../kernels/bench_kernels.h AD6=../baselines/alphadev_sort6.s S6=../kernels/sort6_56.s AD7=../baselines/alphadev_sort7.s S7=../kernels/sort7_73.s S7_74=../kernels/sort7_74.s AD8=../baselines/alphadev_sort8.s S8=../kernels/sort8_90.s ADV3=../baselines/alphadev_varsort3.s V3=../kernels/varsort3_21.s ADV4=../baselines/alphadev_varsort4.s V4=../kernels/varsort4_35.s ADV5=../baselines/alphadev_varsort5.s V5=../kernels/varsort5_52.s
+cc -O3 -Wall -DN=3 -o benchvar3 bench_varsort.c
+bench_varsort.c: In function ‘tp_ad_ni’:
+bench_varsort.c:55:4: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |    ^~~
+bench_varsort.c:63:1: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      | ^~~
+bench_varsort.c:55:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |                                       ^~~~~
+bench_varsort.c:63:1: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      | ^~~
+bench_varsort.c: In function ‘tp_ad_in’:
+bench_varsort.c:55:4: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |    ^~~
+bench_varsort.c:63:12: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      |            ^~~
+bench_varsort.c:55:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |                                       ^~~~~
+bench_varsort.c:63:12: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      |            ^~~
+bench_varsort.c: In function ‘tp_ours_ni’:
+bench_varsort.c:55:4: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |    ^~~
+bench_varsort.c:63:23: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      |                       ^~~
+bench_varsort.c:55:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |                                       ^~~~~
+bench_varsort.c:63:23: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      |                       ^~~
+bench_varsort.c: In function ‘tp_ours_in’:
+bench_varsort.c:55:4: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |    ^~~
+bench_varsort.c:63:36: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      |                                    ^~~
+bench_varsort.c:55:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |                                       ^~~~~
+bench_varsort.c:63:36: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      |                                    ^~~
+./benchvar3
+=== VarSort3: pinned core 0, 21 interleaved trials x 131072 calls, median ns/call (IQR) ===
+TP  (noinline)   random k  | AlphaDev:   7.71 (0.25) | ours:   7.33 (0.17) | ours vs AlphaDev:  -4.9%
+TP  (inline)     random k  | AlphaDev:   6.67 (0.37) | ours:   6.92 (0.46) | ours vs AlphaDev:  +3.7%
+LAT (noinline)   random k  | AlphaDev:  12.46 (0.33) | ours:  12.46 (0.59) | ours vs AlphaDev:  -0.0%
+LAT (inline)     random k  | AlphaDev:  11.97 (0.21) | ours:  11.72 (0.54) | ours vs AlphaDev:  -2.1%
+TP  (noinline)   k=1       | AlphaDev:   1.91 (0.62) | ours:   2.21 (0.42) | ours vs AlphaDev: +15.4%
+TP  (inline)     k=1       | AlphaDev:   0.92 (0.12) | ours:   0.98 (0.08) | ours vs AlphaDev:  +6.0%
+LAT (noinline)   k=1       | AlphaDev:   5.71 (0.18) | ours:   5.38 (0.34) | ours vs AlphaDev:  -5.7%
+LAT (inline)     k=1       | AlphaDev:   5.38 (0.07) | ours:   5.32 (0.06) | ours vs AlphaDev:  -1.1%
+TP  (noinline)   k=2       | AlphaDev:   1.43 (0.01) | ours:   1.63 (0.01) | ours vs AlphaDev: +13.6%
+TP  (inline)     k=2       | AlphaDev:   1.27 (0.00) | ours:   1.16 (0.00) | ours vs AlphaDev:  -9.2%
+LAT (noinline)   k=2       | AlphaDev:   6.40 (0.05) | ours:   5.81 (0.08) | ours vs AlphaDev:  -9.3%
+LAT (inline)     k=2       | AlphaDev:   6.26 (0.09) | ours:   5.84 (0.08) | ours vs AlphaDev:  -6.6%
+TP  (noinline)   k=3       | AlphaDev:   1.85 (0.01) | ours:   1.69 (0.02) | ours vs AlphaDev:  -8.4%
+TP  (inline)     k=3       | AlphaDev:   1.71 (0.01) | ours:   1.55 (0.04) | ours vs AlphaDev:  -9.5%
+LAT (noinline)   k=3       | AlphaDev:   7.23 (0.09) | ours:   7.87 (0.06) | ours vs AlphaDev:  +8.7%
+LAT (inline)     k=3       | AlphaDev:   7.73 (0.01) | ours:   7.86 (0.07) | ours vs AlphaDev:  +1.7%
+cc -O3 -Wall -DN=4 -o benchvar4 bench_varsort.c
+bench_varsort.c: In function ‘tp_ad_ni’:
+bench_varsort.c:55:4: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |    ^~~
+bench_varsort.c:63:1: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      | ^~~
+bench_varsort.c:55:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |                                       ^~~~~
+bench_varsort.c:63:1: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      | ^~~
+bench_varsort.c: In function ‘tp_ad_in’:
+bench_varsort.c:55:4: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |    ^~~
+bench_varsort.c:63:12: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      |            ^~~
+bench_varsort.c:55:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |                                       ^~~~~
+bench_varsort.c:63:12: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      |            ^~~
+bench_varsort.c: In function ‘tp_ours_ni’:
+bench_varsort.c:55:4: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |    ^~~
+bench_varsort.c:63:23: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      |                       ^~~
+bench_varsort.c:55:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |                                       ^~~~~
+bench_varsort.c:63:23: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      |                       ^~~
+bench_varsort.c: In function ‘tp_ours_in’:
+bench_varsort.c:55:4: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |    ^~~
+bench_varsort.c:63:36: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      |                                    ^~~
+bench_varsort.c:55:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |                                       ^~~~~
+bench_varsort.c:63:36: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      |                                    ^~~
+./benchvar4
+=== VarSort4: pinned core 0, 21 interleaved trials x 131072 calls, median ns/call (IQR) ===
+TP  (noinline)   random k  | AlphaDev:   8.68 (0.24) | ours:   8.36 (0.21) | ours vs AlphaDev:  -3.7%
+TP  (inline)     random k  | AlphaDev:   8.28 (0.16) | ours:   7.66 (0.40) | ours vs AlphaDev:  -7.4%
+LAT (noinline)   random k  | AlphaDev:  13.44 (0.70) | ours:  13.10 (0.24) | ours vs AlphaDev:  -2.5%
+LAT (inline)     random k  | AlphaDev:  12.99 (0.23) | ours:  12.74 (0.17) | ours vs AlphaDev:  -1.9%
+TP  (noinline)   k=1       | AlphaDev:   1.30 (0.03) | ours:   1.30 (0.07) | ours vs AlphaDev:  -0.2%
+TP  (inline)     k=1       | AlphaDev:   0.95 (0.00) | ours:   0.91 (0.01) | ours vs AlphaDev:  -3.5%
+LAT (noinline)   k=1       | AlphaDev:   5.72 (0.43) | ours:   5.39 (0.50) | ours vs AlphaDev:  -5.7%
+LAT (inline)     k=1       | AlphaDev:   5.37 (0.00) | ours:   5.33 (0.01) | ours vs AlphaDev:  -0.9%
+TP  (noinline)   k=2       | AlphaDev:   1.88 (0.09) | ours:   1.57 (0.00) | ours vs AlphaDev: -16.4%
+TP  (inline)     k=2       | AlphaDev:   1.60 (0.15) | ours:   1.18 (0.00) | ours vs AlphaDev: -26.0%
+LAT (noinline)   k=2       | AlphaDev:   5.65 (0.04) | ours:   5.72 (0.06) | ours vs AlphaDev:  +1.2%
+LAT (inline)     k=2       | AlphaDev:   5.65 (0.01) | ours:   5.69 (0.08) | ours vs AlphaDev:  +0.7%
+TP  (noinline)   k=3       | AlphaDev:   2.09 (0.14) | ours:   1.77 (0.00) | ours vs AlphaDev: -15.4%
+TP  (inline)     k=3       | AlphaDev:   1.90 (0.23) | ours:   1.67 (0.01) | ours vs AlphaDev: -11.9%
+LAT (noinline)   k=3       | AlphaDev:   6.95 (0.06) | ours:   6.83 (0.15) | ours vs AlphaDev:  -1.7%
+LAT (inline)     k=3       | AlphaDev:   7.06 (0.31) | ours:   7.02 (0.09) | ours vs AlphaDev:  -0.5%
+TP  (noinline)   k=4       | AlphaDev:   2.85 (0.07) | ours:   2.67 (0.00) | ours vs AlphaDev:  -6.3%
+TP  (inline)     k=4       | AlphaDev:   2.71 (0.02) | ours:   2.52 (0.05) | ours vs AlphaDev:  -7.0%
+LAT (noinline)   k=4       | AlphaDev:   8.23 (0.11) | ours:   8.20 (0.06) | ours vs AlphaDev:  -0.4%
+LAT (inline)     k=4       | AlphaDev:   8.24 (0.07) | ours:   8.22 (0.06) | ours vs AlphaDev:  -0.3%
+cc -O3 -Wall -DN=5 -o benchvar5 bench_varsort.c
+bench_varsort.c: In function ‘tp_ad_ni’:
+bench_varsort.c:55:4: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |    ^~~
+bench_varsort.c:63:1: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      | ^~~
+bench_varsort.c:55:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |                                       ^~~~~
+bench_varsort.c:63:1: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      | ^~~
+bench_varsort.c: In function ‘tp_ad_in’:
+bench_varsort.c:55:4: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |    ^~~
+bench_varsort.c:63:12: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      |            ^~~
+bench_varsort.c:55:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |                                       ^~~~~
+bench_varsort.c:63:12: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      |            ^~~
+bench_varsort.c: In function ‘tp_ours_ni’:
+bench_varsort.c:55:4: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |    ^~~
+bench_varsort.c:63:23: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      |                       ^~~
+bench_varsort.c:55:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |                                       ^~~~~
+bench_varsort.c:63:23: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      |                       ^~~
+bench_varsort.c: In function ‘tp_ours_in’:
+bench_varsort.c:55:4: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |    ^~~
+bench_varsort.c:63:36: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      |                                    ^~~
+bench_varsort.c:55:39: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   55 |    for(int i=0;i<M;i++) TAG(work[i]); total+=now_ns()-t; sink^=work[M-1][1]; } \
+      |                                       ^~~~~
+bench_varsort.c:63:36: note: in expansion of macro ‘RUN’
+   63 | RUN(ad_ni) RUN(ad_in) RUN(ours_ni) RUN(ours_in)
+      |                                    ^~~
+./benchvar5
+=== VarSort5: pinned core 0, 21 interleaved trials x 131072 calls, median ns/call (IQR) ===
+TP  (noinline)   random k  | AlphaDev:   9.38 (0.46) | ours:   9.61 (0.67) | ours vs AlphaDev:  +2.5%
+TP  (inline)     random k  | AlphaDev:   8.94 (0.54) | ours:   8.62 (0.93) | ours vs AlphaDev:  -3.5%
+LAT (noinline)   random k  | AlphaDev:  13.91 (4.25) | ours:  14.23 (2.39) | ours vs AlphaDev:  +2.3%
+LAT (inline)     random k  | AlphaDev:  13.91 (1.88) | ours:  16.04 (3.44) | ours vs AlphaDev: +15.2%
+TP  (noinline)   k=1       | AlphaDev:   1.60 (0.61) | ours:   1.69 (0.62) | ours vs AlphaDev:  +5.8%
+TP  (inline)     k=1       | AlphaDev:   1.13 (0.54) | ours:   1.15 (0.26) | ours vs AlphaDev:  +1.7%
+LAT (noinline)   k=1       | AlphaDev:   5.65 (0.03) | ours:   5.33 (0.02) | ours vs AlphaDev:  -5.7%
+LAT (inline)     k=1       | AlphaDev:   5.40 (0.48) | ours:   5.35 (0.06) | ours vs AlphaDev:  -0.9%
+TP  (noinline)   k=2       | AlphaDev:   1.62 (0.55) | ours:   1.36 (0.62) | ours vs AlphaDev: -15.9%
+TP  (inline)     k=2       | AlphaDev:   1.67 (0.54) | ours:   1.65 (0.48) | ours vs AlphaDev:  -0.9%
+LAT (noinline)   k=2       | AlphaDev:   7.20 (0.17) | ours:   6.20 (0.16) | ours vs AlphaDev: -13.9%
+LAT (inline)     k=2       | AlphaDev:   6.72 (0.60) | ours:   5.77 (0.21) | ours vs AlphaDev: -14.1%
+TP  (noinline)   k=3       | AlphaDev:   2.25 (0.55) | ours:   1.78 (0.59) | ours vs AlphaDev: -20.8%
+TP  (inline)     k=3       | AlphaDev:   2.22 (0.12) | ours:   1.69 (0.09) | ours vs AlphaDev: -23.9%
+LAT (noinline)   k=3       | AlphaDev:   8.20 (0.24) | ours:   6.89 (0.44) | ours vs AlphaDev: -16.0%
+LAT (inline)     k=3       | AlphaDev:   8.18 (0.32) | ours:   7.06 (0.75) | ours vs AlphaDev: -13.7%
+TP  (noinline)   k=4       | AlphaDev:   3.86 (0.76) | ours:   2.85 (0.80) | ours vs AlphaDev: -26.0%
+TP  (inline)     k=4       | AlphaDev:   4.00 (0.57) | ours:   2.61 (0.15) | ours vs AlphaDev: -34.8%
+LAT (noinline)   k=4       | AlphaDev:   9.45 (0.18) | ours:   8.24 (0.17) | ours vs AlphaDev: -12.9%
+LAT (inline)     k=4       | AlphaDev:   9.85 (0.80) | ours:   8.54 (0.72) | ours vs AlphaDev: -13.3%
+TP  (noinline)   k=5       | AlphaDev:   6.22 (3.17) | ours:   4.55 (2.56) | ours vs AlphaDev: -26.9%
+TP  (inline)     k=5       | AlphaDev:   6.67 (2.82) | ours:   4.37 (2.37) | ours vs AlphaDev: -34.5%
+LAT (noinline)   k=5       | AlphaDev:  11.41 (1.30) | ours:  10.35 (1.69) | ours vs AlphaDev:  -9.3%
+LAT (inline)     k=5       | AlphaDev:  11.13 (1.28) | ours:  10.13 (1.27) | ours vs AlphaDev:  -9.0%

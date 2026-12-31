@@ -25,6 +25,20 @@ We found no earlier public kernel with Sort6 under 57, Sort7 under 76, or Sort8 
 | Hacker News threads on AlphaDev (June 2023 onward) | Discussion of the Sort3 swap move and benchmarks. No shorter Sort6 to Sort8 kernel. | No |
 | X full-archive search, June 2023 to December 2026 ("AlphaDev sort6", "AlphaDev sort", "AlphaDev 57 instructions", "sorting kernels synthesis", "branchless sort cmov shorter") | News and retrospectives about AlphaDev. No post claiming a shorter Sort6, Sort7 or Sort8. A second full-archive search on the same day ("AlphaDev sort7", "AlphaDev sort8", "AlphaDev 73 instructions", "AlphaDev 90 instructions", "AlphaDev sorting shorter") also found no such claim. | No |
 
+## Variable-length sorts (added for v1.1.0)
+
+Checked on December 31, 2026 with web searches, a GitHub repository search for "varsort", Hacker News, and X full-archive searches for "AlphaDev VarSort", "VarSort5" and "VarSort4 AlphaDev".
+
+| Source | What it reports | Shorter variable-length kernel in AlphaDev's model? |
+|---|---|---|
+| Mankowitz et al., Nature 2023, [PMC10247365](https://pmc.ncbi.nlm.nih.gov/articles/PMC10247365/) | Table 1a: length-optimized VarSort3/4/5 at 21, 37 and 63 instructions. Table 1b reports the results of latency optimization. | Baseline |
+| [google-deepmind/alphadev](https://github.com/google-deepmind/alphadev) | VarSort3AlphaDev, VarSort4AlphaDev and VarSort5AlphaDev, listed as 25, 57 and 80. These are 25, 56 and 78 real instructions. | Baseline |
+| [AlphaDev GitHub issue 2](https://github.com/google-deepmind/alphadev/issues/2) | Discussion of benchmarking AlphaDev. No shorter VarSort kernel found. | No |
+| Ullrich and Hack, CGO 2025; Chen, Zenodo 2026 | Synthesis and optimality results for fixed-length sorting kernels. No variable-length kernel shorter than AlphaDev's found. | No |
+| [X post, October 2025](https://x.com/RMajdoddin/status/1975625883231691210) | Comment on the order of length checks in AlphaDev's VarSort4. No shorter kernel. | No |
+
+We found no earlier public variable-length kernel shorter than our VarSort5, or shorter than our VarSort4 when counting real instructions, in this model. Our VarSort3 matches Table 1a in real instructions. The comparison with Table 1a depends on label counting for VarSort3 and VarSort4, as explained in the README. The same caveats as below apply.
+
 ## Caveats
 
 - Unpublished or private work cannot be ruled out. A shorter kernel could exist without being posted anywhere we searched.

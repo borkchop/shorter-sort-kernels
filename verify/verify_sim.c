@@ -2,6 +2,7 @@
  * verify_sim.c - exhaustive simulator for AlphaDev-model fixed-length sorting kernels.
  *
  * Usage: verify_sim N kernel.s [kernel2.s ...]
+ *        verify_sim --var N kernel.s [kernel2.s ...]   (variable-length kernels)
  *
  * Model checked (AlphaDev, Mankowitz et al., Nature 618 (2023)):
  *   - instructions: mov, cmp, cmovl, cmovle, cmovg, cmovge (AT&T syntax)
@@ -174,7 +175,10 @@ static int verify_one(const char *path, int N) {
     return fails ? 1 : 0;
 }
 
+#include "varsort_sim.inc"
+
 int main(int argc, char **argv) {
+    if (argc >= 2 && !strcmp(argv[1], "--var")) return vmain(argc, argv);
     if (argc < 3) { fprintf(stderr, "usage: %s N kernel.s [kernel2.s ...]\n", argv[0]); return 2; }
     int N = atoi(argv[1]);
     if (N < 2 || N > MAX_N) { fprintf(stderr, "N must be 2..%d\n", MAX_N); return 2; }

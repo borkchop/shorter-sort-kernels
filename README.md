@@ -1,6 +1,6 @@
-# Shorter fixed-length sorting kernels than DeepMind's AlphaDev
+# Shorter sorting kernels than DeepMind's AlphaDev
 
-This repository holds branchless x86-64 kernels that sort 6, 7 and 8 signed 32-bit integers in place, written in the same instruction model DeepMind's AlphaDev used. Each one has fewer instructions than the matching AlphaDev kernel in [google-deepmind/alphadev](https://github.com/google-deepmind/alphadev).
+This repository holds branchless x86-64 kernels that sort 6, 7 and 8 signed 32-bit integers in place, written in the same instruction model DeepMind's AlphaDev used. Since v1.1.0 it also holds [variable-length sorts](#variable-length-sorts-v110) for up to 3, 4 and 5 integers. Each one has fewer instructions than the matching AlphaDev kernel in [google-deepmind/alphadev](https://github.com/google-deepmind/alphadev).
 
 | Kernel | AlphaDev length | Ours | Verification | Latency vs AlphaDev | Throughput vs AlphaDev |
 |---|---:|---:|---|---|---|
@@ -113,19 +113,87 @@ Each cell is ours vs AlphaDev. Negative means ours took less time. The 74-instru
 
 For Sort6, "16 vs 17 cycles" holds when register moves cost 1 cycle. If register moves are free (move elimination), both Sort6 kernels have depth 15. The measured latency still favors our Sort6, which fits the fewer loads. For Sort7, our 73-instruction kernel's depth is larger than AlphaDev's under both cost models (21 against 19, or 21 against 17), which matches its slower latency. Our 74-instruction kernel has depth 17 under both cost models.
 
+## Variable-length sorts (v1.1.0)
+
+VarSort3, VarSort4 and VarSort5 sort arrays of 1 to N signed 32-bit integers, where N is 3, 4 or 5. `buffer[0]` holds the length `k`, between 1 and N. The kernel sorts `buffer[1..k]` in place, leaves `buffer[0]` unchanged and does not access anything past `buffer[k]`. Unlike the fixed-length sorts, these kernels use forward branches to choose how many elements to process. Ours use at most the same six registers as AlphaDev's: `eax`, `ecx`, `edx`, `r8d`, `r9d` and `r10d`.
+
+| Kernel | AlphaDev, Nature Table 1a (length-optimized) | AlphaDev, GitHub (latency-optimized), as listed by DeepMind | AlphaDev GitHub, real instructions | Ours, real instructions | Ours, counting internal labels |
+|---|---:|---:|---:|---:|---:|
+| VarSort3 | 21 | 25 | 25 | **21** | 22 |
+| VarSort4 | 37 | 57 | 56 | **35** | 37 |
+| VarSort5 | 63 | 80 | 78 | **52** | 55 |
+
+DeepMind published two sets of numbers. Nature Table 1a gives the length-optimized lengths; the assembly for those kernels was not published, so we cannot run them. The [GitHub repository](https://github.com/google-deepmind/alphadev/blob/main/sort_functions_test.cc) contains the longer versions, consistent with the latency-optimized results of Table 1b. The repository's README lists 25, 57 and 80, which counts internal jump labels as well as instructions. The final exit label is not counted in either column. Below, "real instructions" counts assembly instructions, including jumps, and does not count labels.
+
+- **VarSort5** is shorter than both baselines under either count: 52 instructions, or 55 counting internal labels, against 63.
+- **VarSort4** is shorter than Table 1a only if internal labels are not counted (35 against 37). Counting them gives 37, a tie. It is shorter than the GitHub version under either count.
+- **VarSort3** ties Table 1a if internal labels are not counted (21 against 21), is one longer if they are (22 against 21), and is shorter than the GitHub version.
+
+Because the Table 1a assembly is not public, we cannot check how DeepMind counted labels for those kernels. We therefore report both counts for ours.
+
+### How our variable-length sorts work
+
+**Insertion.** VarSort4 and VarSort5 sort the first two elements, then add one element at a time. After each insertion, the sorted values remain in registers. Before reading another element, the kernel checks the length and jumps to the stores if it has already processed all `k` elements.
+
+**Swap moves.** A full compare-and-swap normally needs a copy and two conditional moves, four instructions including the comparison. When inserting a new value `x`, the first step compares it with the current largest value and puts the new maximum at the end. Each later step moves toward the front of the sorted values. An earlier value `s` can be out of order only if `x` belongs before it. In that case, the value that replaces `s` must be `x` itself, which is still held in its original register. The kernel can use that register directly instead of making another copy, so each later step takes three instructions.
+
+**Shared store tails.** Rather than writing out separate stores for every possible length, shorter cases jump into the same final sequence of stores that longer cases use, and execution continues through the remaining stores. Each kernel uses only one store instruction for each output position, apart from the single-element case, which needs no store.
+
+VarSort3 works differently: it stores its largest element first when there are three elements, then joins the two-element case to sort and store the first two elements.
+
+### Verification and timing
+
+All three of our variable-length kernels and all three GitHub baselines pass the C simulator, the Python verifier and the native hardware test. For every `k` from 1 to N, the checks cover every weak ordering: 17 cases for VarSort3, 92 for VarSort4 and 633 for VarSort5. Each case runs from 9 adversarial initial states of registers and flags, followed by random and extreme-value inputs. The simulators reject any read or write past `buffer[k]` and any write to `buffer[0]`. The hardware test places the buffer directly before an inaccessible memory page in half of its runs, and in the other half checks canary values before and after the buffer.
+
+The benchmarks compare only with the GitHub kernels, because the Table 1a kernels are not available. Run `make var` in `bench/`, or plain `make` to benchmark every kernel. `bench/bench_varsort.c` uses 65,536 buffers, pinned core 0 and 21 interleaved trials, with random `k` and with each fixed `k`.
+
+The tables below are from a clean-copy run in [bench/results/bench_run_v1.1.0.log](bench/results/bench_run_v1.1.0.log). TP, or throughput, measures independent arrays. LAT, or latency, measures a chain in which each call depends on the previous result. The latency measurement also includes the cost of setting up each input and computing the dependency.
+
+**Random length.** Median time in nanoseconds per call, written as AlphaDev / ours (change). Negative change means ours took less time.
+
+| Kernel | Throughput, separate function | Throughput, inline | Latency, separate function | Latency, inline |
+|---|---:|---:|---:|---:|
+| VarSort3 | 9.19 / 9.44 (+2.8%) | 8.44 / 8.53 (+1.0%) | 14.24 / 14.50 (+1.8%) | 13.61 / 14.12 (+3.7%) |
+| VarSort4 | 8.65 / 8.62 (-0.3%) | 8.31 / 7.87 (-5.3%) | 13.48 / 13.12 (-2.6%) | 13.09 / 12.72 (-2.9%) |
+| VarSort5 | 9.82 / 9.53 (-3.0%) | 9.73 / 8.93 (-8.2%) | 13.86 / 14.13 (+2.0%) | 13.84 / 13.97 (+0.9%) |
+
+**Each fixed length.** Change in time compared with AlphaDev's GitHub kernel.
+
+| Kernel | k | Throughput, separate function | Throughput, inline | Latency, separate function | Latency, inline |
+|---|---:|---:|---:|---:|---:|
+| VarSort3 | 1 | +27.8% | -3.8% | -6.8% | -0.5% |
+| VarSort3 | 2 | +2.9% | -20.6% | -10.2% | -10.5% |
+| VarSort3 | 3 | -10.8% | -13.1% | +8.1% | +1.8% |
+| VarSort4 | 1 | +2.6% | -5.6% | -4.1% | -1.2% |
+| VarSort4 | 2 | -16.6% | -29.0% | +1.0% | +1.1% |
+| VarSort4 | 3 | -19.1% | -6.4% | -1.3% | +0.9% |
+| VarSort4 | 4 | -7.8% | -5.7% | -0.9% | 0.0% |
+| VarSort5 | 1 | -17.7% | -26.5% | -5.8% | -0.9% |
+| VarSort5 | 2 | -13.5% | -5.5% | -15.6% | -12.1% |
+| VarSort5 | 3 | -7.4% | -1.2% | -16.3% | -13.2% |
+| VarSort5 | 4 | -24.9% | -34.6% | -18.9% | -14.4% |
+| VarSort5 | 5 | -29.3% | -32.8% | -13.0% | -14.4% |
+
+Speed is mixed. VarSort5 was faster in every mode for every fixed length, taking up to about a third less time at lengths 4 and 5. With random lengths, VarSort5 took 3.0% and 8.2% less time in the throughput tests but slightly more time in the latency tests (+2.0% and +0.9%). VarSort4 with random lengths was about the same to 5.3% faster. VarSort3 with random lengths took 1.0% to 3.7% more time, and some short fixed cases were much slower in relative terms, such as VarSort3 at k=1 in the separate-function throughput test (1.99 to 2.54 ns, +27.8%).
+
+An earlier run of the same benchmark is in [bench/results/bench_varsort_earlier_v1.1.0.log](bench/results/bench_varsort_earlier_v1.1.0.log). Some random-length results changed direction or size between the two runs. For example, the VarSort5 inline latency test with random lengths showed +15.2% in the earlier, noisier run and +0.9% in the clean-copy run. Small differences, especially with random lengths, should not be treated as reliable speedups.
+
+The variable-length results are about instruction count. AlphaDev's paper notes that, for variable-length sorts, a shorter program is not necessarily a lower-latency one, because of branching. Its supplementary Table B.5 shows that the correlation between length and latency breaks down as variable-length sorts get larger. Our GitHub comparison uses AlphaDev's latency-oriented versions. Fixed `k` lets the CPU predict the branches; random `k` makes them harder to predict. Some fixed-length cases are slower than AlphaDev's. Timings are from the same single Intel Xeon machine and vary between runs.
+
 ## Limitations
 
 - Timings come from one machine, an Intel Xeon under KVM. Other microarchitectures can rank the kernels differently.
 - The record claim is about instruction count, the metric AlphaDev used for fixed-length sorts. It is not a claim that every kernel is faster.
 - The 73-instruction Sort7 is shorter but slower in dependent-call latency. The 74-instruction Sort7 has about the same latency on the main benchmark, but is slightly slower in throughput and was 7.2% slower in one rdtsc latency mode.
 - We do not claim any of these lengths is optimal. Shorter kernels may exist.
+- The variable-length comparison depends on how labels are counted in the VarSort4 and VarSort3 cases; see the variable-length section.
 - The prior-art check is in [PRIOR_ART.md](PRIOR_ART.md). We found no earlier public kernel shorter than AlphaDev's in this model, but unpublished work cannot be ruled out.
 
 ## Files
 
-- `kernels/`: our kernels (`sort6_56.s`, `sort7_73.s`, `sort7_74.s`, `sort8_90.s`) and `sort_kernels.h`, a C header with the same kernels as inline assembly.
+- `kernels/`: our kernels (`sort6_56.s`, `sort7_73.s`, `sort7_74.s`, `sort8_90.s`, `varsort3_21.s`, `varsort4_35.s`, `varsort5_52.s`) and `sort_kernels.h`, a C header with the same kernels as inline assembly.
 - `SORT7_TRADEOFF.md`: comparison of the Sort7 candidates by length, depth, latency and throughput.
-- `baselines/`: AlphaDev's Sort6, Sort7 and Sort8 from google-deepmind/alphadev, with attribution.
+- `baselines/`: AlphaDev's Sort6, Sort7 and Sort8 and VarSort3, VarSort4 and VarSort5 from google-deepmind/alphadev, with attribution.
 - `verify/`: the C simulator, the Python verifier, the hardware-test generator and a Makefile.
 - `bench/`: the benchmark, the depth tool and a Makefile.
 
