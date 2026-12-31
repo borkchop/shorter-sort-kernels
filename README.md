@@ -20,6 +20,10 @@ This repository holds branchless x86-64 kernels that sort 6, 7 and 8 signed 32-b
 
 See [SORT7_TRADEOFF.md](SORT7_TRADEOFF.md) for the comparison of the Sort7 candidates.
 
+## Independent audit
+
+A second AI system, working without the repository's own checkers, recounted every kernel and wrote its own simulator from scratch. The simulator parses each `.s` file, translates it to C, and runs it on every weak ordering of the inputs, ties included, plus 20,000 random inputs per kernel, each from random initial registers and flags, with canaries checked outside the sorted range. Its recount agrees with the lengths above. There were no failures in 18,594,659 runs: VarSort5 23,413, Sort6 66,656, Sort7 (73) 843,543, Sort7 (74) 843,543, Sort8 16,797,216, and VarSort4 20,288. The generator and its output are in [`verify/independent_audit/`](verify/independent_audit/). To rerun it, use `python3 verify/independent_audit/muse_sim_gen.py && cc -O2 -o sim verify/independent_audit/sim.c && ./sim`.
+
 ## The model
 
 The kernels follow AlphaDev's fixed-sort setting (Mankowitz et al., Nature 2023):

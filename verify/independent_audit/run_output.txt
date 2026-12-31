@@ -1,0 +1,6 @@
+VarSort5 total=23413 fail=0
+Sort6 total=66656 fail=0
+Sort7_73 total=843543 fail=0
+Sort7_74 total=843543 fail=0
+Sort8 total=16797216 fail=0
+VarSort4 total=20288 fail=0
