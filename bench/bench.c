@@ -29,6 +29,8 @@
 
 #if N == 6
 #define KLIST(X) X(AD, AD6) X(OURS, S6)
+#elif N == 7 && defined(SORT7_74)
+#define KLIST(X) X(AD, AD7) X(OURS, S7_74)
 #elif N == 7
 #define KLIST(X) X(AD, AD7) X(OURS, S7)
 #elif N == 8
@@ -126,6 +128,8 @@ int main(void) {
         int x[N], y[N]; memcpy(x, rnd[i], sizeof x); memcpy(y, rnd[i], sizeof y);
 #if N == 6
         AD6_ni(x); S6_ni(y);
+#elif N == 7 && defined(SORT7_74)
+        AD7_ni(x); S7_74_ni(y);
 #elif N == 7
         AD7_ni(x); S7_ni(y);
 #else
@@ -134,7 +138,11 @@ int main(void) {
         if (memcmp(x, e, sizeof e) || memcmp(y, e, sizeof e)) { printf("correctness check failed at %d\n", i); return 1; }
     }
     int reps = 60;
+#if N == 7 && defined(SORT7_74)
+    printf("=== Sort%d, 74 instructions: pinned core 0, %d interleaved trials x %d calls, median ns/call (IQR) ===\n", N, TRIALS, M * reps);
+#else
     printf("=== Sort%d: pinned core 0, %d interleaved trials x %d calls, median ns/call (IQR) ===\n", N, TRIALS, M * reps);
+#endif
 #if N == 6
 #define RA tp_AD6_ni
 #define RB tp_S6_ni
@@ -144,6 +152,15 @@ int main(void) {
 #define LB lat_S6_ni
 #define JA lat_AD6_in
 #define JB lat_S6_in
+#elif N == 7 && defined(SORT7_74)
+#define RA tp_AD7_ni
+#define RB tp_S7_74_ni
+#define IA tp_AD7_in
+#define IB tp_S7_74_in
+#define LA lat_AD7_ni
+#define LB lat_S7_74_ni
+#define JA lat_AD7_in
+#define JB lat_S7_74_in
 #elif N == 7
 #define RA tp_AD7_ni
 #define RB tp_S7_ni

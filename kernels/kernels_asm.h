@@ -280,6 +280,84 @@
     "mov %%r13d, 0x8(%0)\n" \
     "mov %%ecx, 0xc(%0)\n"
 
+/* S7_74: from sort7_74.s */
+#define S7_74_LEN 74
+#define S7_74_ASM \
+    "mov (%0), %%eax\n" \
+    "mov 0x4(%0), %%ebx\n" \
+    "mov 0x8(%0), %%ecx\n" \
+    "mov 0xc(%0), %%edx\n" \
+    "mov 0x10(%0), %%r8d\n" \
+    "mov 0x14(%0), %%r9d\n" \
+    "mov 0x18(%0), %%r10d\n" \
+    "mov %%eax, %%r12d\n" \
+    "cmp %%eax, %%ecx\n" \
+    "cmovl %%ecx, %%eax\n" \
+    "cmovl %%r12d, %%ecx\n" \
+    "mov %%ebx, %%r13d\n" \
+    "cmp %%ebx, %%edx\n" \
+    "cmovl %%edx, %%ebx\n" \
+    "cmovl %%r13d, %%edx\n" \
+    "cmp %%r10d, %%r9d\n" \
+    "mov %%r10d, %%r11d\n" \
+    "cmovl %%r9d, %%r11d\n" \
+    "cmovg %%r9d, %%r10d\n" \
+    "mov %%eax, %%r12d\n" \
+    "cmp %%eax, %%ebx\n" \
+    "cmovl %%ebx, %%eax\n" \
+    "cmovl %%r12d, %%ebx\n" \
+    "mov %%ecx, %%r13d\n" \
+    "cmp %%ecx, %%edx\n" \
+    "cmovl %%edx, %%ecx\n" \
+    "cmovl %%r13d, %%edx\n" \
+    "cmp %%r8d, %%r10d\n" \
+    "mov %%r8d, %%r9d\n" \
+    "cmovl %%r10d, %%r9d\n" \
+    "cmovle %%r8d, %%r10d\n" \
+    "mov %%ebx, %%r12d\n" \
+    "cmp %%ebx, %%ecx\n" \
+    "cmovl %%ecx, %%ebx\n" \
+    "cmovl %%r12d, %%ecx\n" \
+    "cmp %%r9d, %%r11d\n" \
+    "cmovle %%r11d, %%r8d\n" \
+    "cmovg %%r11d, %%r9d\n" \
+    "mov %%eax, %%r11d\n" \
+    "cmp %%r8d, %%eax\n" \
+    "cmovg %%r8d, %%eax\n" \
+    "cmovl %%r8d, %%r11d\n" \
+    "mov %%eax, (%0)\n" \
+    "mov %%ecx, %%r12d\n" \
+    "cmp %%r10d, %%ecx\n" \
+    "cmovg %%r10d, %%ecx\n" \
+    "cmovl %%r10d, %%r12d\n" \
+    "mov %%ebx, %%r14d\n" \
+    "cmp %%r9d, %%ebx\n" \
+    "cmovg %%r9d, %%ebx\n" \
+    "cmovl %%r9d, %%r14d\n" \
+    "mov %%ecx, %%r13d\n" \
+    "cmp %%r11d, %%ecx\n" \
+    "cmovg %%r11d, %%ecx\n" \
+    "cmovl %%r11d, %%r13d\n" \
+    "cmp %%r14d, %%edx\n" \
+    "cmovge %%edx, %%r9d\n" \
+    "cmovl %%edx, %%r14d\n" \
+    "cmp %%ecx, %%ebx\n" \
+    "cmovle %%ebx, %%r11d\n" \
+    "cmovg %%ebx, %%ecx\n" \
+    "mov %%r11d, 0x4(%0)\n" \
+    "mov %%ecx, 0x8(%0)\n" \
+    "mov %%r13d, %%r8d\n" \
+    "cmp %%r14d, %%r13d\n" \
+    "cmovg %%r14d, %%r13d\n" \
+    "cmovl %%r14d, %%r8d\n" \
+    "mov %%r13d, 0xc(%0)\n" \
+    "mov %%r8d, 0x10(%0)\n" \
+    "cmp %%r9d, %%r12d\n" \
+    "cmovge %%r12d, %%edx\n" \
+    "cmovl %%r12d, %%r9d\n" \
+    "mov %%r9d, 0x14(%0)\n" \
+    "mov %%edx, 0x18(%0)\n"
+
 /* AD8: from alphadev_sort8.s */
 #define AD8_LEN 91
 #define AD8_ASM \
