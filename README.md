@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25848183.svg)](https://doi.org/10.5281/zenodo.25848183)
 
-This repository holds branchless x86-64 kernels that sort 6, 7 and 8 signed 32-bit integers in place, written in the same instruction model DeepMind's AlphaDev used. Since v1.1.0 it also holds [variable-length sorts](#variable-length-sorts-v110) for up to 3, 4 and 5 integers. Each one has fewer instructions than the matching AlphaDev kernel in [google-deepmind/alphadev](https://github.com/google-deepmind/alphadev).
+This repository holds branchless x86-64 kernels that sort 6, 7 and 8 signed 32-bit integers in place, written in the same instruction model DeepMind's AlphaDev used. Since v1.1.0 it also holds [variable-length sorts](#variable-length-sorts-v110) for up to 3, 4 and 5 integers. Each one has fewer instructions than the matching AlphaDev kernel in [google-deepmind/alphadev](https://github.com/google-deepmind/alphadev). Against the shorter variable-length counts in the Nature paper's Table 1a, VarSort5 is shorter under either counting rule (52 against 63), VarSort4 is 35 real instructions, a tie at 37 if internal labels count, and VarSort3 ties.
 
 | Kernel | AlphaDev length | Ours | Verification | Latency vs AlphaDev | Throughput vs AlphaDev |
 |---|---:|---:|---|---|---|
