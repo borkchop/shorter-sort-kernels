@@ -1,0 +1,22 @@
+NOTICE
+
+This release is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The files in baselines/ are the fixed-length sorting kernels Sort6AlphaDev,
+Sort7AlphaDev and Sort8AlphaDev, copied unchanged (apart from whitespace and the
+doubled percent signs of C inline assembly) from sort_functions_test.cc in
+google-deepmind/alphadev:
+
+    https://github.com/google-deepmind/alphadev
+
+    Copyright 2023 DeepMind Technologies Limited
+    Licensed under the Apache License, Version 2.0.
+
+They are included for comparison and verification only. The kernels in kernels/
+were written for this release and are not derived from DeepMind code, but they
+are written in the same instruction model that AlphaDev used.
+
+Reference:
+    Mankowitz et al., "Faster sorting algorithms discovered using deep
+    reinforcement learning", Nature 618, 257-263 (2023).
+    DOI 10.1038/s41586-023-06004-9

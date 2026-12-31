@@ -1,0 +1,40 @@
+cc -O2 -Wall -o verify_sim verify_sim.c
+python3 s2c.py header ../kernels/kernels_asm.h AD6=../baselines/alphadev_sort6.s S6=../kernels/sort6_56.s AD7=../baselines/alphadev_sort7.s S7=../kernels/sort7_73.s AD8=../baselines/alphadev_sort8.s S8=../kernels/sort8_90.s
+python3 s2c.py header ../kernels/sort_kernels.h AD6=../baselines/alphadev_sort6.s S6=../kernels/sort6_56.s AD7=../baselines/alphadev_sort7.s S7=../kernels/sort7_73.s AD8=../baselines/alphadev_sort8.s S8=../kernels/sort8_90.s
+python3 s2c.py hwtest hw6.c 6 AD6=../baselines/alphadev_sort6.s S6=../kernels/sort6_56.s
+python3 s2c.py hwtest hw7.c 7 AD7=../baselines/alphadev_sort7.s S7=../kernels/sort7_73.s
+python3 s2c.py hwtest hw8.c 8 AD8=../baselines/alphadev_sort8.s S8=../kernels/sort8_90.s
+cc -O2 -Wall -o hw6 hw6.c
+cc -O2 -Wall -o hw7 hw7.c
+cc -O2 -Wall -o hw8 hw8.c
+=== C simulator: all weak orderings x 9 adversarial initial states ===
+./verify_sim 6 ../baselines/alphadev_sort6.s ../kernels/sort6_56.s
+SIM_VERIFIED_PASS ../baselines/alphadev_sort6.s | N=6 | len=57 | loads=9 stores=6 mov=6 cmp=12 cmov=24 | regs=8/8 | weak_orders=4683 | init_states=9 | runs=42147 | failures=0
+SIM_VERIFIED_PASS ../kernels/sort6_56.s | N=6 | len=56 | loads=6 stores=6 mov=8 cmp=12 cmov=24 | regs=8/8 | weak_orders=4683 | init_states=9 | runs=42147 | failures=0
+./verify_sim 7 ../baselines/alphadev_sort7.s ../kernels/sort7_73.s
+SIM_VERIFIED_PASS ../baselines/alphadev_sort7.s | N=7 | len=76 | loads=9 stores=7 mov=12 cmp=16 cmov=32 | regs=11/11 | weak_orders=47293 | init_states=9 | runs=425637 | failures=0
+SIM_VERIFIED_PASS ../kernels/sort7_73.s | N=7 | len=73 | loads=7 stores=7 mov=11 cmp=16 cmov=32 | regs=11/11 | weak_orders=47293 | init_states=9 | runs=425637 | failures=0
+./verify_sim 8 ../baselines/alphadev_sort8.s ../kernels/sort8_90.s
+SIM_VERIFIED_PASS ../baselines/alphadev_sort8.s | N=8 | len=91 | loads=10 stores=8 mov=15 cmp=19 cmov=39 | regs=11/11 | weak_orders=545835 | init_states=9 | runs=4912515 | failures=0
+SIM_VERIFIED_PASS ../kernels/sort8_90.s | N=8 | len=90 | loads=8 stores=8 mov=17 cmp=19 cmov=38 | regs=11/11 | weak_orders=545835 | init_states=9 | runs=4912515 | failures=0
+=== Python verifier (independent implementation) ===
+python3 verify.py 6 ../baselines/alphadev_sort6.s ../kernels/sort6_56.s
+PY_VERIFIED_PASS ../baselines/alphadev_sort6.s | N=6 | len=57 | cmovg=4 cmovge=4 cmovl=7 cmovle=9 cmp=12 load=9 mov=6 store=6 | regs=8/8 | weak_orders=4683 | init_states=10 | failures=0
+PY_VERIFIED_PASS ../kernels/sort6_56.s | N=6 | len=56 | cmovg=8 cmovge=3 cmovl=5 cmovle=8 cmp=12 load=6 mov=8 store=6 | regs=8/8 | weak_orders=4683 | init_states=10 | failures=0
+python3 verify.py 7 ../baselines/alphadev_sort7.s ../kernels/sort7_73.s
+PY_VERIFIED_PASS ../baselines/alphadev_sort7.s | N=7 | len=76 | cmovg=1 cmovge=3 cmovl=15 cmovle=13 cmp=16 load=9 mov=12 store=7 | regs=11/11 | weak_orders=47293 | init_states=10 | failures=0
+PY_VERIFIED_PASS ../kernels/sort7_73.s | N=7 | len=73 | cmovg=16 cmovl=11 cmovle=5 cmp=16 load=7 mov=11 store=7 | regs=11/11 | weak_orders=47293 | init_states=10 | failures=0
+python3 verify.py 8 ../baselines/alphadev_sort8.s ../kernels/sort8_90.s
+PY_VERIFIED_PASS ../baselines/alphadev_sort8.s | N=8 | len=91 | cmovg=3 cmovge=3 cmovl=19 cmovle=14 cmp=19 load=10 mov=15 store=8 | regs=11/11 | weak_orders=545835 | init_states=10 | failures=0
+PY_VERIFIED_PASS ../kernels/sort8_90.s | N=8 | len=90 | cmovg=8 cmovge=1 cmovl=28 cmovle=1 cmp=19 load=8 mov=17 store=8 | regs=11/11 | weak_orders=545835 | init_states=10 | failures=0
+=== Hardware test: kernels run natively, 9 adversarial initial states ===
+./hw6
+HW_VERIFIED_PASS AD6 | N=6 | len=57 | weak_orders=4683 x 9 adversarial init states | random_extreme=2000000 | runs=2042147 | failures=0
+HW_VERIFIED_PASS S6 | N=6 | len=56 | weak_orders=4683 x 9 adversarial init states | random_extreme=2000000 | runs=2042147 | failures=0
+./hw7
+HW_VERIFIED_PASS AD7 | N=7 | len=76 | weak_orders=47293 x 9 adversarial init states | random_extreme=2000000 | runs=2425637 | failures=0
+HW_VERIFIED_PASS S7 | N=7 | len=73 | weak_orders=47293 x 9 adversarial init states | random_extreme=2000000 | runs=2425637 | failures=0
+./hw8
+HW_VERIFIED_PASS AD8 | N=8 | len=91 | weak_orders=545835 x 9 adversarial init states | random_extreme=2000000 | runs=6912515 | failures=0
+HW_VERIFIED_PASS S8 | N=8 | len=90 | weak_orders=545835 x 9 adversarial init states | random_extreme=2000000 | runs=6912515 | failures=0
+ALL CHECKS DONE

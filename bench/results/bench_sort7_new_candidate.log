@@ -1,0 +1,13 @@
+=== Sort7: pinned core 0, 41 interleaved trials x 245760 calls, median ns/call (IQR) ===
+TP  (noinline) random    | AlphaDev:   8.80 (0.68) | ours:   8.75 (1.10) | ours vs AlphaDev:  -0.5%
+TP  (noinline) sorted    | AlphaDev:   8.95 (0.58) | ours:   8.75 (0.56) | ours vs AlphaDev:  -2.2%
+TP  (noinline) reverse   | AlphaDev:   8.87 (0.15) | ours:   8.66 (0.13) | ours vs AlphaDev:  -2.3%
+TP  (inline)   random    | AlphaDev:   8.17 (0.11) | ours:   8.07 (0.04) | ours vs AlphaDev:  -1.3%
+TP  (inline)   sorted    | AlphaDev:   5.14 (0.16) | ours:   5.22 (0.15) | ours vs AlphaDev:  +1.5%
+TP  (inline)   reverse   | AlphaDev:   5.14 (0.06) | ours:   5.20 (0.05) | ours vs AlphaDev:  +1.2%
+LAT (noinline) random    | AlphaDev:   9.20 (0.03) | ours:  10.82 (0.03) | ours vs AlphaDev: +17.6%
+LAT (noinline) sorted    | AlphaDev:   9.20 (0.04) | ours:  10.82 (0.02) | ours vs AlphaDev: +17.6%
+LAT (noinline) reverse   | AlphaDev:   9.19 (0.03) | ours:  10.83 (0.03) | ours vs AlphaDev: +17.8%
+LAT (inline)   random    | AlphaDev:   9.17 (0.02) | ours:  10.79 (0.03) | ours vs AlphaDev: +17.6%
+LAT (inline)   sorted    | AlphaDev:   9.17 (0.02) | ours:  10.80 (0.05) | ours vs AlphaDev: +17.8%
+LAT (inline)   reverse   | AlphaDev:   9.19 (0.10) | ours:  10.78 (0.03) | ours vs AlphaDev: +17.3%

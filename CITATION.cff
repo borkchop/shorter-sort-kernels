@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use these kernels, please cite this release."
+title: "Shorter fixed-length sorting kernels than AlphaDev's Sort6, Sort7 and Sort8"
+authors:
+  - family-names: "Borkhus"
+    given-names: "Daniel M."
+    affiliation: "Independent"
+date-released: "2026-12-31"
+license: Apache-2.0
+keywords:
+  - AlphaDev
+  - sorting kernels
+  - branchless sorting
+  - superoptimization
+references:
+  - type: article
+    authors:
+      - family-names: "Mankowitz"
+        given-names: "Daniel J."
+    title: "Faster sorting algorithms discovered using deep reinforcement learning"
+    journal: "Nature"
+    volume: 618
+    start: 257
+    end: 263
+    year: 2023
+    doi: "10.1038/s41586-023-06004-9"

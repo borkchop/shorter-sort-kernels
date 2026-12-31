@@ -1,0 +1,54 @@
+=== Critical-path depth ===
+python3 depth.py ../baselines/alphadev_sort6.s ../kernels/sort6_56.s ../baselines/alphadev_sort7.s ../kernels/sort7_73.s ../baselines/alphadev_sort8.s ../kernels/sort8_90.s
+../baselines/alphadev_sort6.s: len=57 loads=9 critical_path=15 cycles (mov=0), 17 cycles (mov=1); stores: 0x14(%0)@11, (%0)@11, 0x4(%0)@13, 0xc(%0)@15, 0x10(%0)@13, 0x8(%0)@15
+../kernels/sort6_56.s: len=56 loads=6 critical_path=15 cycles (mov=0), 16 cycles (mov=1); stores: (%0)@13, 0x14(%0)@11, 0x10(%0)@15, 0xc(%0)@15, 0x4(%0)@15, 0x8(%0)@15
+../baselines/alphadev_sort7.s: len=76 loads=9 critical_path=17 cycles (mov=0), 19 cycles (mov=1); stores: 0x18(%0)@11, 0x4(%0)@13, (%0)@13, 0x8(%0)@17, 0xc(%0)@17, 0x14(%0)@17, 0x10(%0)@17
+../kernels/sort7_73.s: len=73 loads=7 critical_path=21 cycles (mov=0), 21 cycles (mov=1); stores: 0x18(%0)@11, (%0)@17, 0x14(%0)@15, 0x4(%0)@19, 0x10(%0)@17, 0x8(%0)@21, 0xc(%0)@21
+../baselines/alphadev_sort8.s: len=91 loads=10 critical_path=19 cycles (mov=0), 22 cycles (mov=1); stores: (%0)@11, 0x1c(%0)@11, 0x4(%0)@15, 0x8(%0)@17, 0x18(%0)@15, 0x10(%0)@19, 0x14(%0)@15, 0xc(%0)@19
+../kernels/sort8_90.s: len=90 loads=8 critical_path=17 cycles (mov=0), 17 cycles (mov=1); stores: (%0)@11, 0x1c(%0)@11, 0x4(%0)@17, 0x8(%0)@17, 0x14(%0)@17, 0x18(%0)@17, 0xc(%0)@17, 0x10(%0)@17
+cc -O3 -Wall -DN=6 -o bench6 bench.c
+./bench6
+=== Sort6: pinned core 0, 41 interleaved trials x 245760 calls, median ns/call (IQR) ===
+TP  (noinline) random    | AlphaDev:   4.22 (0.29) | ours:   4.15 (0.17) | ours vs AlphaDev:  -1.6%
+TP  (noinline) sorted    | AlphaDev:   4.25 (0.48) | ours:   4.20 (0.21) | ours vs AlphaDev:  -1.3%
+TP  (noinline) reverse   | AlphaDev:   4.18 (0.17) | ours:   4.16 (0.14) | ours vs AlphaDev:  -0.4%
+TP  (inline)   random    | AlphaDev:   3.91 (0.11) | ours:   3.90 (0.05) | ours vs AlphaDev:  -0.1%
+TP  (inline)   sorted    | AlphaDev:   4.01 (0.23) | ours:   4.08 (0.31) | ours vs AlphaDev:  +1.8%
+TP  (inline)   reverse   | AlphaDev:   3.90 (0.07) | ours:   3.88 (0.06) | ours vs AlphaDev:  -0.4%
+LAT (noinline) random    | AlphaDev:   8.94 (0.20) | ours:   8.37 (0.48) | ours vs AlphaDev:  -6.4%
+LAT (noinline) sorted    | AlphaDev:   8.94 (0.05) | ours:   8.10 (0.40) | ours vs AlphaDev:  -9.4%
+LAT (noinline) reverse   | AlphaDev:   8.96 (0.16) | ours:   8.12 (0.43) | ours vs AlphaDev:  -9.4%
+LAT (inline)   random    | AlphaDev:   8.98 (0.34) | ours:   8.23 (0.29) | ours vs AlphaDev:  -8.3%
+LAT (inline)   sorted    | AlphaDev:   9.48 (0.10) | ours:   8.96 (0.07) | ours vs AlphaDev:  -5.4%
+LAT (inline)   reverse   | AlphaDev:   9.47 (0.08) | ours:   8.98 (0.09) | ours vs AlphaDev:  -5.1%
+cc -O3 -Wall -DN=7 -o bench7 bench.c
+./bench7
+=== Sort7: pinned core 0, 41 interleaved trials x 245760 calls, median ns/call (IQR) ===
+TP  (noinline) random    | AlphaDev:   5.49 (0.36) | ours:   5.49 (0.25) | ours vs AlphaDev:  +0.1%
+TP  (noinline) sorted    | AlphaDev:   5.94 (2.98) | ours:   5.88 (2.35) | ours vs AlphaDev:  -0.9%
+TP  (noinline) reverse   | AlphaDev:   5.88 (2.40) | ours:   5.61 (0.90) | ours vs AlphaDev:  -4.5%
+TP  (inline)   random    | AlphaDev:   5.46 (0.83) | ours:   5.42 (0.33) | ours vs AlphaDev:  -0.8%
+TP  (inline)   sorted    | AlphaDev:   5.20 (0.10) | ours:   5.24 (0.10) | ours vs AlphaDev:  +0.8%
+TP  (inline)   reverse   | AlphaDev:   5.12 (0.03) | ours:   5.19 (0.03) | ours vs AlphaDev:  +1.5%
+LAT (noinline) random    | AlphaDev:   9.22 (0.05) | ours:  10.82 (0.02) | ours vs AlphaDev: +17.4%
+LAT (noinline) sorted    | AlphaDev:   9.20 (0.03) | ours:  10.82 (0.03) | ours vs AlphaDev: +17.6%
+LAT (noinline) reverse   | AlphaDev:   9.20 (0.04) | ours:  10.83 (0.07) | ours vs AlphaDev: +17.7%
+LAT (inline)   random    | AlphaDev:   9.18 (0.03) | ours:  10.78 (0.02) | ours vs AlphaDev: +17.5%
+LAT (inline)   sorted    | AlphaDev:   9.18 (0.02) | ours:  10.80 (0.06) | ours vs AlphaDev: +17.6%
+LAT (inline)   reverse   | AlphaDev:   9.17 (0.03) | ours:  10.79 (0.02) | ours vs AlphaDev: +17.7%
+cc -O3 -Wall -DN=8 -o bench8 bench.c
+./bench8
+=== Sort8: pinned core 0, 41 interleaved trials x 245760 calls, median ns/call (IQR) ===
+TP  (noinline) random    | AlphaDev:   6.65 (0.49) | ours:   6.53 (0.33) | ours vs AlphaDev:  -1.9%
+TP  (noinline) sorted    | AlphaDev:   6.51 (0.15) | ours:   6.36 (0.19) | ours vs AlphaDev:  -2.3%
+TP  (noinline) reverse   | AlphaDev:   6.56 (0.63) | ours:   6.39 (0.38) | ours vs AlphaDev:  -2.6%
+TP  (inline)   random    | AlphaDev:   6.25 (0.07) | ours:   6.13 (0.07) | ours vs AlphaDev:  -1.9%
+TP  (inline)   sorted    | AlphaDev:   6.23 (0.09) | ours:   6.10 (0.06) | ours vs AlphaDev:  -2.1%
+TP  (inline)   reverse   | AlphaDev:   6.23 (0.05) | ours:   6.10 (0.06) | ours vs AlphaDev:  -2.1%
+LAT (noinline) random    | AlphaDev:   9.84 (0.06) | ours:   9.84 (0.05) | ours vs AlphaDev:  +0.0%
+LAT (noinline) sorted    | AlphaDev:   9.86 (0.08) | ours:   9.83 (0.05) | ours vs AlphaDev:  -0.3%
+LAT (noinline) reverse   | AlphaDev:   9.84 (0.07) | ours:   9.87 (0.13) | ours vs AlphaDev:  +0.3%
+LAT (inline)   random    | AlphaDev:  10.00 (0.16) | ours:   9.84 (0.11) | ours vs AlphaDev:  -1.6%
+LAT (inline)   sorted    | AlphaDev:   9.94 (0.14) | ours:   9.80 (0.05) | ours vs AlphaDev:  -1.5%
+LAT (inline)   reverse   | AlphaDev:   9.95 (0.22) | ours:   9.84 (0.11) | ours vs AlphaDev:  -1.1%
+BENCHMARK DONE
